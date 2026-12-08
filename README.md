@@ -1,53 +1,99 @@
-# UniRide-SApp
-Service Applicatif de l'application web UniRide
-Ce projet a été généré avec Angular CLI version 16.2.8.
+# UniRide - application web
 
-[![forthebadge](https://forthebadge.com/images/badges/built-with-love.svg)](http://forthebadge.com) ![Angular](https://img.shields.io/badge/angular-%23DD0031.svg?style=for-the-badge&logo=angular&logoColor=white)![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)![forthebadge](https://forthebadge.com/images/badges/built-by-developers.svg) 
-## Comment l'exécuter en local
-### Prérequis
+Frontend de UniRide, une application de covoiturage destinée aux étudiants. L'interface permet aux conducteurs de proposer des trajets et aux utilisateurs de rechercher, réserver et suivre leurs déplacements.
 
-- Installez [Node.js], qui inclut [Node Package Manager][npm].
+Le projet a été réalisé en équipe. Ce dépôt contient l'application Angular ; l'API et le déploiement sont documentés dans des dépôts séparés.
 
-1. Clonez le [dépôt](https://github.com/DUT-Info-Montreuil/UniRide-SApp.git) sur votre machine locale :
-```bash
-$ git clone https://github.com/DUT-Info-Montreuil/UniRide-SApp.git
+## Fonctionnalités de l'interface
+
+La documentation utilisateur du projet décrit les principaux parcours suivants :
+
+- inscription et connexion avec identifiant ou adresse e-mail ;
+- consultation et modification du profil ;
+- ajout d'une photo de profil et gestion des documents justificatifs ;
+- ajout et modification des informations du véhicule pour les conducteurs ;
+- création de trajets ponctuels et récurrents ;
+- recherche de trajets à partir d'une adresse de départ, d'une destination et d'une heure ;
+- réservation et annulation d'une réservation ;
+- consultation des trajets côté conducteur et côté passager ;
+- notation du conducteur après un trajet.
+
+Les statuts conducteur et passager dépendent de la validation des documents par un administrateur, comme décrit dans la documentation du projet.
+
+## Technologies
+
+- Angular 16
+- TypeScript
+- PrimeNG et PrimeFlex
+- Angular Google Maps
+- Chart.js
+- QR code, affichage de PDF et notifications
+- Docker pour l'exécution du frontend dans l'environnement de déploiement
+
+## Organisation du dépôt
+
+Le code Angular se trouve dans le dossier `UniRide/` :
+
+```text
+UniRide/
+├── src/
+│   ├── app/
+│   ├── assets/
+│   └── environements/
+├── Dockerfile
+├── angular.json
+├── package.json
+└── package-lock.json
 ```
 
-2. Exécutez la commande `npm install` à l'intérieur du dossier cloné :
+## Prérequis
+
+- Node.js et npm
+- L'API [UniRide-SME](https://github.com/nayren23/UniRide-SME) démarrée et configurée
+
+Certaines fonctionnalités dépendent de services externes, notamment Google Maps. Leur utilisation nécessite une configuration correspondante côté backend et frontend.
+
+## Installation et lancement en local
+
+Depuis la racine du dépôt :
+
 ```bash
-$ npm install
+cd UniRide
+npm ci
+npm start
 ```
-# Génération de code
-Exécutez `ng generate component nom-du-composant` pour générer un nouveau composant. Vous pouvez également utiliser `ng generate directive|pipe|service|class|guard|interface|enum|module`.
 
-# PrimeNG
-Si vous voulez importer des modules, il faudra dans le fichier `/shared.module.ts` importer le module que vous voulez :`import {Module} from primeng/module` ensuite l'ajouter dans `@NgModule({exports: [module]})`.
+Angular démarre le serveur de développement et indique l'adresse à ouvrir dans le terminal. Le script `npm start` démarre le serveur dans sa configuration de développement. Pour tester le parcours d'authentification avec les cookies sécurisés configurés côté backend, utiliser plutôt HTTPS.
 
-# Démarrer le serveur
-Vous pouvez démarrez le serveur de développement en exécutant la commande ci-dessous. Accédez à `https://localhost:4200/`. L'application se rechargera automatiquement si vous modifiez l'un des fichiers source. 
+Si vous avez besoin du serveur HTTPS utilisé par la configuration Docker, le dépôt prévoit des certificats dans `certs/`. Depuis le dossier `UniRide/`, la commande utilisée par le Dockerfile est :
+
 ```bash
-$ ng serve --ssl true --ssl-cert "chemin/vers/votre/certificat.crt" --ssl-key "chemin/vers/votre/cle.key" --host "0.0.0.0"
+npx ng serve --ssl true \
+  --ssl-cert certs/flask-selfsigned.crt \
+  --ssl-key certs/flask-selfsigned.key \
+  --host 0.0.0.0
 ```
-Assurez-vous de remplacer "chemin/vers/votre/certificat.crt" par le chemin réel de votre certificat SSL et "chemin/vers/votre/cle.key" par le chemin réel de votre clé SSL
 
-# Déploiement avec docker 
-Pour lancer entièrement l'application UniRide avec docker, vous pouvez vous référer à ce read me [Docker](https://github.com/DUT-Info-Montreuil/UniRide-DEPLOYMENT/blob/main/README.md).
+Les certificats doivent être fournis localement ; ne versionnez pas de clé privée.
 
-# License
-Sous license GNU [GNU GPL3](https://opensource.org/license/gpl-3-0/).
+## Build et tests
 
-# Besoin d'aide ?
-Pour obtenir davantage d'aide sur Angular CLI, utilisez la commande `ng help` ou consultez le README d'Angular CLI [Angular CLI README](https://github.com/angular/angular-cli/blob/master/README.md).
+Depuis le dossier `UniRide/` :
 
-Pour obtenir davantage d'aide sur PrimeNG, consultez le site [PrimeNG](https://primeng.org/support).
+```bash
+npm run build
+npm test
+```
 
-[node.js]: https://nodejs.org/
-[npm]: https://www.npmjs.com/get-npm
+## Dépôts associés
 
+- [UniRide-SME](https://github.com/nayren23/UniRide-SME) - API Flask
+- [UniRide-DEPLOYMENT](https://github.com/nayren23/UniRide-DEPLOYMENT) - lancement des services avec Docker Compose
 
-## Auteur
-- [CHOUCHANE Rayan / Nayren23](https://github.com/Nayren23)
-- [HAMIDI Yassine / TheFanaticV2](https://github.com/TheFanaticV2)
-- [BOUAZIZ Ayoub / Ayoub-Bouaziz](https://github.com/Ayoub-Bouaziz)
-- [YANG Steven / G8LD](https://github.com/G8LD)
-- [FAURE Grégoire / Pawpawzz](https://github.com/Pawpawzz)
+## Équipe
+
+Projet réalisé avec Yassine Hamidi, Ayoub Bouaziz, Steven Yang et Grégoire Faure.
+
+## État du projet
+
+Projet universitaire réalisé en équipe. Le dépôt est conservé pour présenter le travail réalisé ; toute mise en ligne publique doit être précédée d'une revue de sécurité et de confidentialité, notamment à cause des documents justificatifs gérés par l'application.
